@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Warraq</title>
+  <subtitle>A blog whose notes sit in the margin, as in a manuscript</subtitle>
+  <id>https://arabyhost.com/demo/warraq/en/</id>
+  <link href="https://arabyhost.com/demo/warraq/en/"/>
+  <link rel="self" href="https://arabyhost.com/demo/warraq/en/feed.xml"/>
+  <updated>2026-12-20T00:00:00Z</updated>
+  <author><name>اسمك هنا</name></author>
+  <entry>
+    <title>Writing in the margin</title>
+    <id>https://arabyhost.com/demo/warraq/en/writing-in-the-margin/</id>
+    <link href="https://arabyhost.com/demo/warraq/en/writing-in-the-margin/"/>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>How to add a note that sits beside its line, and what happens to it on a phone</summary>
+  </entry>
+  <entry>
+    <title>One date in two calendars</title>
+    <id>https://arabyhost.com/demo/warraq/en/one-date-two-calendars/</id>
+    <link href="https://arabyhost.com/demo/warraq/en/one-date-two-calendars/"/>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>How the starter works out the Hijri date without a library, and when it is a day away from yours</summary>
+  </entry>
+  <entry>
+    <title>One stylesheet, two directions</title>
+    <id>https://arabyhost.com/demo/warraq/en/one-stylesheet-two-directions/</id>
+    <link href="https://arabyhost.com/demo/warraq/en/one-stylesheet-two-directions/"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>How the whole page turns around between Arabic and English without a second file</summary>
+  </entry>
+  
+</feed>

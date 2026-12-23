@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar">
+  <title>ورّاق</title>
+  <subtitle>مدونة عربية تُكتب حواشيها في الهامش كما في المخطوط</subtitle>
+  <id>https://arabyhost.com/demo/warraq/</id>
+  <link href="https://arabyhost.com/demo/warraq/"/>
+  <link rel="self" href="https://arabyhost.com/demo/warraq/feed.xml"/>
+  <updated>2026-12-20T00:00:00Z</updated>
+  <author><name>اسمك هنا</name></author>
+  <entry>
+    <title>الكتابة في الهامش</title>
+    <id>https://arabyhost.com/demo/warraq/writing-in-the-margin/</id>
+    <link href="https://arabyhost.com/demo/warraq/writing-in-the-margin/"/>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>كيف تضيف حاشية تظهر بجوار سطرها، وماذا يحدث لها على الهاتف</summary>
+  </entry>
+  <entry>
+    <title>تاريخ واحد بتقويمين</title>
+    <id>https://arabyhost.com/demo/warraq/one-date-two-calendars/</id>
+    <link href="https://arabyhost.com/demo/warraq/one-date-two-calendars/"/>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <summary>كيف يحسب القالب التاريخ الهجري من غير مكتبة، ومتى يختلف يومًا عن بلدك</summary>
+  </entry>
+  <entry>
+    <title>ملف تنسيق واحد لاتجاهين</title>
+    <id>https://arabyhost.com/demo/warraq/one-stylesheet-two-directions/</id>
+    <link href="https://arabyhost.com/demo/warraq/one-stylesheet-two-directions/"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>كيف تنقلب الصفحة كلها بين العربية والإنجليزية من غير ملف ثانٍ</summary>
+  </entry>
+  
+</feed>

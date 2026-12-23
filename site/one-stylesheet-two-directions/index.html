@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ملف تنسيق واحد لاتجاهين · ورّاق</title>
+  <meta name="description" content="كيف تنقلب الصفحة كلها بين العربية والإنجليزية من غير ملف ثانٍ">
+  <link rel="canonical" href="https://arabyhost.com/demo/warraq/one-stylesheet-two-directions/">
+  <link rel="alternate" hreflang="ar" href="https://arabyhost.com/demo/warraq/one-stylesheet-two-directions/">
+  <link rel="alternate" hreflang="en" href="https://arabyhost.com/demo/warraq/en/one-stylesheet-two-directions/">
+  
+  <link rel="alternate" type="application/atom+xml" title="ورّاق" href="/demo/warraq/feed.xml">
+  <link rel="icon" href="/demo/warraq/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/demo/warraq/assets/naskh.woff2" as="font" type="font/woff2" crossorigin="">
+  <meta property="og:title" content="ملف تنسيق واحد لاتجاهين">
+  <meta property="og:description" content="كيف تنقلب الصفحة كلها بين العربية والإنجليزية من غير ملف ثانٍ">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://arabyhost.com/demo/warraq/one-stylesheet-two-directions/">
+  <meta property="og:locale" content="ar_AR">
+  <style>@font-face { font-family: Naskh; src: url("/demo/warraq/assets/naskh.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --paper: #ffffff;
+  --desk: #e9edf1;
+  --ink: #15191f;
+  --soft: #55606d;
+  --rubric: #a8142c; /* the red ink of headings and notes */
+  --rule: #24508f;   /* the blue line of the frame */
+  --text: 1.1875rem;
+  --line: 1.95;
+  --margin: 14rem;   /* the room for notes on a wide screen */
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--desk); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink); font: var(--text) / var(--line) var(--face);
+}
+[lang] { font-family: var(--face); }
+[lang="ar"] { --face: Naskh, "Noto Naskh Arabic", "Geeza Pro", serif; }
+[lang="en"] { --face: Georgia, "Times New Roman", serif; }
+html[lang="en"] { --text: 1.125rem; --line: 1.7; }
+a { color: var(--rule); text-underline-offset: .28em; text-decoration-thickness: 1px; }
+a:hover { color: var(--rubric); }
+:focus-visible { outline: 3px solid var(--rule); outline-offset: 3px; }
+h1, h2, h3 { line-height: 1.45; text-wrap: balance; }
+h1 { margin: 0; font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.75rem); font-weight: 700; }
+h2 { margin: 2.4em 0 .4em; font-size: 1.4em; font-weight: 700; color: var(--rubric); }
+h3 { margin: 2em 0 .3em; font-size: 1.15em; }
+p, ul, ol, pre, blockquote { margin: 0 0 1.1em; }
+
+.top, main, .end { max-width: 66rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+.skip { position: absolute; inset-inline-start: 1rem; top: -5rem; padding: .3rem 1rem; background: var(--paper); }
+.skip:focus { top: 1rem; z-index: 1; }
+.notice { margin: 0; padding: .5rem 1.25rem; background: var(--ink); color: #fff; font-size: .95rem; line-height: 1.7; text-align: center; }
+.notice a { color: #fff; }
+
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem; padding-block: 1.75rem 1.5rem; }
+.name { color: var(--rubric); font-size: 1.7rem; font-weight: 700; line-height: 1.4; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.top nav a { padding: .35rem 0; color: var(--ink); text-decoration: none; }
+[lang="ar"] nav [lang="en"] { font-size: .9em; }
+.top nav a:hover { color: var(--rubric); }
+.top nav a[aria-current] { box-shadow: 0 2px 0 var(--rubric); }
+
+/* The page of the manuscript: a frame of two lines, and the margin outside it. */
+.folio { padding: clamp(1.5rem, 5vw, 3.25rem); background: var(--paper); border: 1px solid var(--rule); outline: 3px solid var(--rule); outline-offset: 3px; margin: 6px; }
+.folio > header { margin-bottom: 2rem; }
+.when { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: .5rem 0 0; color: var(--soft); font-size: .95rem; line-height: 1.8; }
+.topics { margin: 2.5rem 0 0; color: var(--soft); font-size: 1rem; }
+.note {
+  display: block; margin: .6rem 0; padding-inline-start: .9rem; border-inline-start: 2px solid var(--rubric);
+  color: var(--rubric); font-size: .95rem; line-height: 1.75;
+}
+blockquote { margin-inline: 1.5rem 0; color: var(--soft); }
+code { font: .85em/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; direction: ltr; unicode-bidi: isolate; background: var(--desk); padding: .1em .35em; }
+/* Code runs from left to right; an example that begins in Arabic runs the other way. */
+pre { overflow-x: auto; padding: 1rem 1.25rem; background: var(--desk); line-height: 1.6; }
+pre code { display: block; padding: 0; background: none; text-align: start; unicode-bidi: plaintext; }
+img { max-width: 100%; height: auto; }
+
+/* The catchword: scribes wrote the first word of the next page under the last line of this one. */
+.catchword { margin: 1.25rem 6px 0; text-align: end; }
+.catchword span { color: var(--soft); font-size: .95rem; margin-inline-end: .6rem; }
+
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { padding: 1.6rem 0; border-top: 1px solid var(--desk); }
+.list li:first-child { padding-top: 0; border-top: 0; }
+.list li:last-child { padding-bottom: 0; }
+.list h2 { margin: 0; font-size: 1.5rem; }
+.list h2 a { color: var(--rubric); text-decoration: none; }
+.list h2 a:hover { text-decoration: underline; }
+.list p { margin: .2rem 0 0; }
+.lead { max-width: 34rem; margin-bottom: 2.5rem; font-size: 1.6rem; }
+
+.end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding-block: 3rem 2.5rem; color: var(--soft); font-size: .95rem; }
+.end p { margin: 0; }
+
+@media (min-width: 64rem) {
+  main { padding-inline-end: calc(var(--margin) + 3.25rem); }
+  .note { float: inline-end; clear: inline-end; width: var(--margin); margin: .3rem 0 1rem; margin-inline-end: calc((var(--margin) + 2rem + 3.25rem) * -1); }
+}
+@media print {
+  html { background: none; }
+  .top nav, .skip, .notice, .catchword, .end { display: none; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#text">إلى النص</a>
+  <p class="notice">معاينة القالب المجاني «ورّاق» من <a href="https://arabyhost.com/">عربي هوست</a>. <a href="https://github.com/arabyhost/eleventy-warraq">نزّله من GitHub</a></p>
+  <header class="top">
+    <a class="name" href="/demo/warraq/">ورّاق</a>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="/demo/warraq/">المقالات</a>
+      <a href="/demo/warraq/about/">عن الموقع</a>
+      
+      <a href="/demo/warraq/en/one-stylesheet-two-directions/" lang="en" hreflang="en">English</a>
+      
+    </nav>
+  </header>
+  <main id="text">
+    <article class="folio">
+  <header>
+    <h1>ملف تنسيق واحد لاتجاهين</h1>
+    <p class="when">
+      <time datetime="2026-12-03">3 ديسمبر 2026</time>
+      <span>23 جمادى الآخرة 1448 هـ</span>
+      <span>دقيقة واحدة للقراءة</span>
+    </p>
+  </header>
+  <p>الموقع العربي كان يحتاج في العادة إلى ملف تنسيق ثانٍ، كل <code>left</code> فيه صارت <code>right</code>. ومع كل تعديل يُنسى سطر، فيظهر زر في غير مكانه.</p>
+<p>في هذا القالب ملف واحد. الفكرة أن تصف المكان بالنسبة إلى القراءة: بداية السطر ونهايته، لا يمينه ويساره. <small class="note">البداية يمين الصفحة في العربية، ويسارها في الإنجليزية.</small></p>
+<pre><code class="language-css">.note {
+  float: inline-end;
+  padding-inline-start: .9rem;
+  border-inline-start: 2px solid;
+}
+</code></pre>
+<p>فتقع الحاشية على اليسار في الصفحة العربية وعلى اليمين في الإنجليزية، من السطور نفسها.</p>
+<h2>ما لا ينقلب</h2>
+<p>بعض الأشياء تبقى من اليسار إلى اليمين في كل لغة: الأوامر، وأسماء الملفات، وأرقام الهواتف، وعناوين المواقع. القالب يثبّت اتجاه الشيفرة بسطر واحد:</p>
+<pre><code class="language-css">code { direction: ltr; unicode-bidi: isolate; }
+</code></pre>
+<p>وكلمة <code>isolate</code> هي المهمة، فهي تمنع النقطة أو القوس المجاور من القفز إلى الطرف الآخر. <small class="note">إن كتبت رقم هاتف في وسط جملة عربية فضعه داخل الوسم bdi.</small></p>
+
+  <p class="topics">الموضوعات: <a href="/demo/warraq/topics/alqalb/">القالب</a>، <a href="/demo/warraq/topics/css/">CSS</a></p>
+</article>
+<p class="catchword"><a href="/demo/warraq/">كل المقالات</a></p>
+
+  </main>
+  <footer class="end">
+    <p>© 2026 اسمك هنا</p>
+    <p><a href="/demo/warraq/feed.xml">خلاصة RSS</a></p>
+  </footer>
+</body>
+</html>
