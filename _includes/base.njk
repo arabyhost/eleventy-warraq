@@ -1,0 +1,48 @@
+{%- set t = text[lang] -%}
+{%- set heading = title or t.title -%}
+{%- set versions = [] if alone else (collections.all | translations(page.inputPath)) -%}
+{%- set address = site.url + (page.url | htmlBaseUrl) -%}
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ t.dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {{ t.title }}{% else %}{{ t.title }}: {{ t.description }}{% endif %}</title>
+  <meta name="description" content="{{ description or t.description }}">
+  {% if not missing %}<link rel="canonical" href="{{ address }}">{% endif %}
+  {% if versions.length > 1 %}{% for version in versions %}<link rel="alternate" hreflang="{{ version.lang }}" href="{{ site.url }}{{ version.url | htmlBaseUrl }}">
+  {% endfor %}{% endif %}
+  <link rel="alternate" type="application/atom+xml" title="{{ t.title }}" href="{{ t.home }}feed.xml">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  {% if lang == "ar" %}<link rel="preload" href="/assets/naskh.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
+  <meta property="og:title" content="{{ heading }}">
+  <meta property="og:description" content="{{ description or t.description }}">
+  <meta property="og:type" content="{{ 'article' if tags else 'website' }}">
+  <meta property="og:url" content="{{ address }}">
+  <meta property="og:locale" content="{{ 'ar_AR' if lang == 'ar' else 'en_GB' }}">
+  <style>@font-face { font-family: Naskh; src: url("{{ "/assets/naskh.woff2" | htmlBaseUrl }}") format("woff2"); font-weight: 400 700; font-display: swap; }
+{% include "style.css" %}</style>
+</head>
+<body>
+  <a class="skip" href="#text">{{ t.skip }}</a>
+  {% if site.notice %}<p class="notice">{{ site.notice[lang] | safe }}</p>{% endif %}
+  <header class="top">
+    <a class="name" href="{{ t.home }}">{{ t.title }}</a>
+    <nav aria-label="{{ t.main }}">
+      <a href="{{ t.home }}"{% if page.url == t.home %} aria-current="page"{% endif %}>{{ t.posts }}</a>
+      <a href="{{ t.home }}about/"{% if page.url == t.home + "about/" %} aria-current="page"{% endif %}>{{ t.about }}</a>
+      {% for other in site.languages %}{% if other != lang %}
+      {%- set there = text[other].home %}{% for version in versions %}{% if version.lang == other %}{% set there = version.url %}{% endif %}{% endfor %}
+      <a href="{{ there }}" lang="{{ other }}" hreflang="{{ other }}">{{ text[other].name }}</a>
+      {% endif %}{% endfor %}
+    </nav>
+  </header>
+  <main id="text">
+    {{ content | safe }}
+  </main>
+  <footer class="end">
+    <p>© {{ site.year }} {{ site.author }}</p>
+    <p>{% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a> · {% endif %}<a href="{{ t.home }}feed.xml">{{ t.feed }}</a></p>
+  </footer>
+</body>
+</html>

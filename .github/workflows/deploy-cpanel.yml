@@ -1,0 +1,30 @@
+# Publishes the blog on any cPanel hosting account, without SSH.
+# 1. In cPanel open "Manage API Tokens" and make a token.
+# 2. On GitHub open Settings > Secrets and variables > Actions:
+#    the secret CPANEL_TOKEN, and the variables CPANEL_HOST, CPANEL_USERNAME and SITE_URL.
+# 3. To publish at every push, put "push: { branches: [main] }" beside workflow_dispatch.
+name: Publish on cPanel
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: publish
+jobs:
+  publish:
+    if: vars.CPANEL_HOST != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - uses: arabyhost/cpanel-deploy@v1
+        with:
+          host: ${{ vars.CPANEL_HOST }}
+          username: ${{ vars.CPANEL_USERNAME }}
+          token: ${{ secrets.CPANEL_TOKEN }}
+          source: _site

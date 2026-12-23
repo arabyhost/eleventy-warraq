@@ -1,0 +1,21 @@
+---
+layout: base.njk
+---
+{%- set t = text[lang] -%}
+{%- set posts = collections.posts | inLanguage(lang) -%}
+{%- set older = null -%}
+{%- for post in posts %}{% if post.url == page.url %}{% set older = posts[loop.index] %}{% endif %}{% endfor -%}
+<article class="folio">
+  <header>
+    <h1>{{ title }}</h1>
+    <p class="when">
+      <time datetime="{{ page.date.toISOString().slice(0, 10) }}">{{ page.date | gregorian(lang) }}</time>
+      <span>{{ page.date | hijri(lang) }}</span>
+      <span>{{ content | readingTime(lang) }} {{ t.read }}</span>
+    </p>
+  </header>
+  {{ content | safe }}
+  {% if topics %}<p class="topics">{{ t.topics }}: {% for topic in topics %}<a href="{{ t.home }}topics/{{ topic | slugify }}/">{{ topic }}</a>{% if not loop.last %}{{ "، " if lang == "ar" else ", " }}{% endif %}{% endfor %}</p>{% endif %}
+</article>
+{% if older %}<p class="catchword"><span>{{ t.next }}</span> <a href="{{ older.url }}">{{ older.data.title }}</a></p>
+{% else %}<p class="catchword"><a href="{{ t.home }}">{{ t.all }}</a></p>{% endif %}

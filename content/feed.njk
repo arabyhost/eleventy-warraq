@@ -1,0 +1,28 @@
+---
+pagination:
+  data: site.languages
+  size: 1
+  alias: lang
+permalink: "{{ text[lang].home }}feed.xml"
+eleventyExcludeFromCollections: true
+---
+{%- set posts = collections.posts | inLanguage(lang) -%}
+{%- set home = site.url + (text[lang].home | htmlBaseUrl) -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ lang }}">
+  <title>{{ text[lang].title }}</title>
+  <subtitle>{{ text[lang].description }}</subtitle>
+  <id>{{ home }}</id>
+  <link href="{{ home }}"/>
+  <link rel="self" href="{{ home }}feed.xml"/>
+  <updated>{{ posts[0].date | feedDate }}</updated>
+  <author><name>{{ site.author }}</name></author>
+  {% for post in posts %}<entry>
+    <title>{{ post.data.title }}</title>
+    <id>{{ site.url }}{{ post.url | htmlBaseUrl }}</id>
+    <link href="{{ site.url }}{{ post.url | htmlBaseUrl }}"/>
+    <updated>{{ post.date | feedDate }}</updated>
+    <summary>{{ post.data.description }}</summary>
+  </entry>
+  {% endfor %}
+</feed>

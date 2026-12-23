@@ -1,0 +1,8 @@
+<ol class="list" reversed>
+  {% for post in posts %}<li>
+    <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+    <p>{{ post.data.description }}</p>
+    <p class="when"><time datetime="{{ post.date.toISOString().slice(0, 10) }}">{{ post.date | gregorian(lang) }}</time> <span>{{ post.date | hijri(lang) }}</span></p>
+  </li>
+  {% endfor %}
+</ol>

@@ -1,0 +1,9 @@
+---
+layout: base.njk
+permalink: /
+---
+{%- set posts = collections.posts | inLanguage(lang) -%}
+<div class="folio">
+  <h1 class="lead">{{ text[lang].description }}</h1>
+  {% include "list.njk" %}
+</div>

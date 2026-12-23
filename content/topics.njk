@@ -1,0 +1,18 @@
+---
+pagination:
+  data: collections.topics
+  size: 1
+  alias: topic
+permalink: "{{ text[topic.lang].home }}topics/{{ topic.name | slugify }}/"
+layout: base.njk
+alone: true
+eleventyComputed:
+  lang: "{{ topic.lang }}"
+  title: "{{ topic.name }}"
+  description: "{{ text[topic.lang].topic }}: {{ topic.name }}"
+---
+{%- set posts = topic.posts -%}
+<div class="folio">
+  <h1 class="lead">{{ topic.name }}</h1>
+  {% include "list.njk" %}
+</div>

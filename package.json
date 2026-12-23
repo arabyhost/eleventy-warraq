@@ -1,0 +1,20 @@
+{
+  "name": "eleventy-warraq",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An Arabic-first blog starter for Eleventy, with notes in the margin and English beside it",
+  "license": "MIT",
+  "author": "ArabyHost <support@arabyhost.com>",
+  "repository": "github:arabyhost/eleventy-warraq",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "eleventy --serve --quiet",
+    "build": "eleventy",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@fontsource-variable/noto-naskh-arabic": "^5.3.1"
+  }
+}
