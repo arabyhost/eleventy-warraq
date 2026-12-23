@@ -13,10 +13,12 @@
 html { background: var(--desk); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  color: var(--ink); font: var(--text) / var(--line) Naskh, "Noto Naskh Arabic", "Geeza Pro", serif;
+  color: var(--ink); font: var(--text) / var(--line) var(--face);
 }
-:lang(en) { --text: 1.125rem; --line: 1.7; font-family: Georgia, "Times New Roman", serif; }
-:lang(ar) { font-family: Naskh, "Noto Naskh Arabic", "Geeza Pro", serif; }
+[lang] { font-family: var(--face); }
+[lang="ar"] { --face: Naskh, "Noto Naskh Arabic", "Geeza Pro", serif; }
+[lang="en"] { --face: Georgia, "Times New Roman", serif; }
+html[lang="en"] { --text: 1.125rem; --line: 1.7; }
 a { color: var(--rule); text-underline-offset: .28em; text-decoration-thickness: 1px; }
 a:hover { color: var(--rubric); }
 :focus-visible { outline: 3px solid var(--rule); outline-offset: 3px; }
@@ -37,7 +39,7 @@ p, ul, ol, pre, blockquote { margin: 0 0 1.1em; }
 .name { color: var(--rubric); font-size: 1.7rem; font-weight: 700; line-height: 1.4; text-decoration: none; }
 .top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .top nav a { padding: .35rem 0; color: var(--ink); text-decoration: none; }
-:lang(ar) nav a:lang(en) { font-size: .9em; }
+[lang="ar"] nav [lang="en"] { font-size: .9em; }
 .top nav a:hover { color: var(--rubric); }
 .top nav a[aria-current] { box-shadow: 0 2px 0 var(--rubric); }
 
